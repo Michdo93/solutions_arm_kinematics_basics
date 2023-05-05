@@ -30,14 +30,16 @@ def euler_to_quaternion(roll, pitch, yaw):
 
 class MarkerBasics(object):
 
-    def __init__(self):
+    def __init__(self, base_frame="frame_0", marker_scale=0.1):
+        self._base_frame = base_frame
+        self._marker_scale= marker_scale
         self.marker_objectlisher = rospy.Publisher('/ee_position', Marker, queue_size=1)
         
         self.init_marker(index=0)
     
     def init_marker(self,index=0):
         self.marker_object = Marker()
-        self.marker_object.header.frame_id = "frame_0"
+        self.marker_object.header.frame_id = self._base_frame
         self.marker_object.header.stamp    = rospy.get_rostime()
         self.marker_object.ns = ""
         self.marker_object.id = index
@@ -52,9 +54,9 @@ class MarkerBasics(object):
         self.marker_object.pose.orientation.z = 0.0
         self.marker_object.pose.orientation.w = 1.0
 
-        self.marker_object.scale.x = 0.1
-        self.marker_object.scale.y = 0.1
-        self.marker_object.scale.z = 0.1
+        self.marker_object.scale.x = self._marker_scale
+        self.marker_object.scale.y = self._marker_scale
+        self.marker_object.scale.z = self._marker_scale
     
         self.marker_object.color.r = 0.0
         self.marker_object.color.g = 0.0
